@@ -431,3 +431,53 @@ async function seedInitialData(db: Client): Promise<void> {
     });
   }
 }
+
+// ---------------------------------------------------------------------------
+// Telemetry retention: mặc định giữ dữ liệu trong 90 ngày
+// ---------------------------------------------------------------------------
+let retentionTimer: ReturnType<typeof setInterval> | null = null;
+
+export function startRetentionJob(): void {
+  if (retentionTimer) return;
+
+  const configuredDays = Number(process.env.TELEMETRY_RETENTION_DAYS || 90);
+  const retentionDays =
+    Number.isInteger(configuredDays) && configuredDays > 0
+      ? configuredDays
+      : 90;
+
+  const cleanup = async (): Promise<void> => {
+    try {
+      const cutoff = new Date(
+        Date.now() - retentionDays * 24 * 60 * 60 * 1000
+      ).toISOString();
+
+      const db = getDb();
+
+      const result = await db.execute({
+        sql: 'DELETE FROM telemetry WHERE ts < ?',
+        args: [cutoff],
+      });
+
+      console.log(
+        `[Retention] Deleted ${result.rowsAffected} telemetry records older than ${retentionDays} days.`
+      );
+    } catch (error) {
+      console.error('[Retention] Cleanup failed:', error);
+    }
+  };
+
+  // Dọn dữ liệu ngay khi khởi động.
+  void cleanup();
+
+  // Sau đó kiểm tra mỗi 6 giờ.
+  retentionTimer = setInterval(() => {
+    void cleanup();
+  }, 6 * 60 * 60 * 1000);
+
+  retentionTimer.unref?.();
+
+  console.log(
+    `[Retention] Job started. Retention period: ${retentionDays} days.`
+  );
+}
