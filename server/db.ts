@@ -123,9 +123,7 @@ export async function initDatabase(): Promise<void> {
       updated_at TEXT NOT NULL
     );
 
-    CREATE TABLE IF NOT EXISTS devices (
-  
-    CREATE TABLE IF NOT EXISTS devices (
+        CREATE TABLE IF NOT EXISTS devices (
       id TEXT PRIMARY KEY,
       boiler_id TEXT NOT NULL,
       role TEXT NOT NULL,
@@ -221,9 +219,9 @@ export async function initDatabase(): Promise<void> {
 
   const countRes = await db.execute('SELECT COUNT(*) AS cnt FROM boilers');
   const existingBoilers = Number(countRes.rows[0]?.cnt ?? 0);
-  if (existingBoilers === 0) {
+     if (existingBoilers === 0) {
     await seedInitialData(db);
-  } else if (existingBoilers > 1) {
+  } {
     // Migrate existing multi-boiler database down to the single primary boiler (LH-01)
     await db.executeMultiple(`
       DELETE FROM telemetry WHERE boiler_id != 'b-lh01';
