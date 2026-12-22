@@ -4,7 +4,13 @@ import { checkAndRaiseAlerts } from './alertEngine';
 
 let timer: ReturnType<typeof setInterval> | null = null;
 let tickCounter = 0;
+// Theo dõi thời điểm gần nhất nhận dữ liệu thật từ thiết bị.
+const realIngestAt = new Map<string, number>();
 
+// Gọi khi nhận dữ liệu từ Collector hoặc heartbeat.
+export function noteRealIngest(boilerId: string): void {
+  realIngestAt.set(boilerId, Date.now());
+}
 export function isSimulatorRunning(): boolean {
   return timer !== null;
 }
@@ -31,7 +37,13 @@ export async function runSimulationTick(): Promise<void> {
   for (const row of boilersRes.rows) {
     const id = String(row.id);
     const simMode = String(row.sim_mode);
+    // Không tạo dữ liệu giả khi Collector vẫn đang liên lạc.
+// Bao gồm cả trường hợp Collector gửi heartbeat nhưng DTI mất kết nối.
+const lastRealIngest = realIngestAt.get(id);
 
+if (lastRealIngest !== undefined && Date.now() - lastRealIngest < 120_000) {
+  continue;
+}
     // Leave STALE boiler untouched so the UI demonstrates >60s dimmed "Mất dữ liệu" state
     if (simMode === 'STALE') continue;
 
