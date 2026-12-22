@@ -124,52 +124,46 @@ export async function initDatabase(): Promise<void> {
     );
 
     CREATE TABLE IF NOT EXISTS devices (
-  id TEXT PRIMARY KEY,
-  boiler_id TEXT NOT NULL,
-  role TEXT NOT NULL,
-  model TEXT NOT NULL,
-  serial_no TEXT NOT NULL,
-  firmware TEXT NOT NULL,
-  ip_vpn TEXT NOT NULL,
-  protocol TEXT NOT NULL,
-  status TEXT NOT NULL,
-  rssi_dbm REAL,
-  signal_label TEXT NOT NULL,
-  last_seen_at TEXT NOT NULL,
-  notes TEXT NOT NULL DEFAULT ''
-);
-
-CREATE TABLE IF NOT EXISTS gateways (
-  id TEXT PRIMARY KEY,
-  boiler_id TEXT NOT NULL,
-  name TEXT NOT NULL,
-  model TEXT NOT NULL,
-  serial_no TEXT NOT NULL DEFAULT '',
-  endpoint_host TEXT NOT NULL DEFAULT '',
-  https_port INTEGER NOT NULL DEFAULT 443,
-  protocol TEXT NOT NULL DEFAULT 'HTTPS',
-  api_key_hash TEXT,
-  api_key_prefix TEXT NOT NULL DEFAULT '',
-  firmware TEXT NOT NULL DEFAULT '',
-  status TEXT NOT NULL DEFAULT 'OFFLINE',
-  last_seen_at TEXT,
-  created_at TEXT NOT NULL,
-  updated_at TEXT NOT NULL
-);
-
-CREATE INDEX IF NOT EXISTS idx_gateways_boiler
-ON gateways(boiler_id);
-
-CREATE INDEX IF NOT EXISTS idx_gateways_status
-ON gateways(status);
-
-CREATE INDEX IF NOT EXISTS idx_gateways_boiler
-ON gateways(boiler_id);
-
-CREATE INDEX IF NOT EXISTS idx_gateways_status
-ON gateways(status);
+  
+    CREATE TABLE IF NOT EXISTS devices (
+      id TEXT PRIMARY KEY,
+      boiler_id TEXT NOT NULL,
+      role TEXT NOT NULL,
+      model TEXT NOT NULL,
+      serial_no TEXT NOT NULL,
+      firmware TEXT NOT NULL,
+      ip_vpn TEXT NOT NULL,
+      protocol TEXT NOT NULL,
+      status TEXT NOT NULL,
+      rssi_dbm REAL,
+      signal_label TEXT NOT NULL,
+      last_seen_at TEXT NOT NULL,
+      notes TEXT NOT NULL DEFAULT ''
     );
-    
+
+    CREATE TABLE IF NOT EXISTS gateways (
+      id TEXT PRIMARY KEY,
+      boiler_id TEXT NOT NULL,
+      name TEXT NOT NULL,
+      model TEXT NOT NULL,
+      serial_no TEXT NOT NULL DEFAULT '',
+      endpoint_host TEXT NOT NULL DEFAULT '',
+      https_port INTEGER NOT NULL DEFAULT 443,
+      protocol TEXT NOT NULL DEFAULT 'HTTPS',
+      api_key_hash TEXT,
+      api_key_prefix TEXT NOT NULL DEFAULT '',
+      firmware TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'OFFLINE',
+      last_seen_at TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_gateways_boiler
+    ON gateways(boiler_id);
+
+    CREATE INDEX IF NOT EXISTS idx_gateways_status
+    ON gateways(status);
 
     CREATE TABLE IF NOT EXISTS sensor_cells (
       id TEXT PRIMARY KEY,
