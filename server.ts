@@ -20,7 +20,6 @@ import {
 } from './server/auth';
 import { isSimulatorRunning, startTelemetrySimulator } from './server/simulator';
 import { sendWebhookNotification, validateWebhookUrl } from './server/webhook';
-import { startAlertWatchdog } from './server/alertEngine';
 import { apiNotFound, enableAsyncErrors, errorHandler } from './server/http';
 import { heartbeatHandler, ingestHandler } from './server/ingest';
 import { queryAggregated, queryRecentRaw } from './server/telemetry';
@@ -1030,7 +1029,6 @@ app.use(errorHandler);
 async function startServer(): Promise<void> {
   await initDatabase();
   startRetentionJob();
-  startAlertWatchdog();
   // An toàn: ở production simulator CHỈ chạy khi ENABLE_SIMULATOR=true (tránh dữ liệu giả che lấp sự cố mất kết nối thật).
   const simEnabled =
     process.env.ENABLE_SIMULATOR === 'true' ||
