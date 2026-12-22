@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: autoflame-emissions-monitor
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/auth/status
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Đặt "false" khi GL.iNet GL-X3000 collector đã gửi dữ liệu thực qua POST /api/ingest.
+      # Giữ "true" trong môi trường demo / staging không có phần cứng.
+      - key: ENABLE_SIMULATOR
+        value: "true"
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: ADMIN_PASSCODE
+        sync: false
+      - key: INGEST_API_KEY
+        sync: false

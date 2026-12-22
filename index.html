@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giám sát Khí thải Autoflame</title>
+    <meta name="description" content="Hệ thống giám sát dữ liệu khí thải công nghiệp tích hợp Autoflame Mk8, EGA EVO, DTI, GL.iNet GL-X3000 trên nền tảng Render và Turso." />
+    <meta property="og:title" content="Giám sát Khí thải Autoflame" />
+    <meta property="og:description" content="Giám sát trực tuyến O₂, CO, NOx, SO₂, nhiệt độ khói và hiệu suất đốt từ bộ Autoflame Mk8 &amp; EGA EVO." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6aa8'/%3E%3Cpath d='M16 6c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 2 2 0-3-1-5 1-8z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- Áp dụng giao diện sáng/tối trước khi vẽ để không bị nháy -->
+    <script>
+      try {
+        var t = localStorage.getItem('emissions.theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

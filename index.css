@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* Dark mode theo class trên <html> (có nút chuyển), thay vì theo hệ điều hành. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Bảng màu: "thép và xanh lửa". Xanh lửa (#0B6AA8) là màu hành động duy nhất;
+  xanh lá / hổ phách / đỏ chỉ dành cho trạng thái an toàn / cảnh báo / nguy hiểm.
+*/
+:root {
+  --paper: #eef2f5;
+  --panel: #ffffff;
+  --panel-2: #f5f7f9;
+  --ink: #13202c;
+  --ink-2: #485968;
+  --ink-3: #75858f;
+  --line: #d5dde4;
+  --line-2: #e7ecf0;
+  --flame: #0b6aa8;
+  --flame-soft: #e1eef8;
+  --ok: #17875b;
+  --ok-soft: #e0f2ea;
+  --warn: #a9650f;
+  --warn-soft: #faedd3;
+  --crit: #c3303a;
+  --crit-soft: #fae3e4;
+}
+.dark {
+  --paper: #0b1117;
+  --panel: #111a23;
+  --panel-2: #16212c;
+  --ink: #e6edf3;
+  --ink-2: #a0b0be;
+  --ink-3: #70818f;
+  --line: #243443;
+  --line-2: #1b2834;
+  --flame: #55a9e6;
+  --flame-soft: #112a3d;
+  --ok: #3ccb8d;
+  --ok-soft: #0f2a20;
+  --warn: #e6a640;
+  --warn-soft: #2f2412;
+  --crit: #f0666e;
+  --crit-soft: #351719;
+}
+
+@theme inline {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-flame: var(--flame);
+  --color-flame-soft: var(--flame-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-crit: var(--crit);
+  --color-crit-soft: var(--crit-soft);
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Số liệu đo: chữ số đơn cách để giá trị không "nhảy" khi cập nhật */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--flame);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Nhịp thở cho chấm "trực tuyến": chuyển động duy nhất không do người dùng kích hoạt */
+@keyframes live-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.live-dot { animation: live-dot 2.2s ease-in-out infinite; }
+
+@media print {
+  .no-print { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .print-keep { break-inside: avoid; }
+  :root, .dark {
+    --paper: #fff; --panel: #fff; --panel-2: #fff; --ink: #000; --ink-2: #222; --ink-3: #444;
+    --line: #bbb; --line-2: #ddd; --flame: #0b6aa8;
+  }
+}
